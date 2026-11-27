@@ -1,7 +1,9 @@
-import { ArrowDownRight, ArrowUpRight, Phone, Sparkles } from 'lucide-react';
-import { motion } from 'motion/react';
+import { ArrowDownRight, ArrowUpRight, Cpu, Layers, Network, Phone, Sparkles } from 'lucide-react';
+import { AnimatePresence, motion } from 'motion/react';
+import { useState } from 'react';
 import { useLanguage } from '../context/LanguageContext';
 import { FOUNDATION_ASSETS, FOUNDATION_INFO, UI_COPY } from '../data/foundationData';
+import { HeroTechNetworkSvg } from './illustrations/HeroTechNetworkSvg';
 
 interface HeroSectionProps {
   onStartEstimate: () => void;
@@ -11,6 +13,7 @@ const EASE_OUT_EXPO: [number, number, number, number] = [0.16, 1, 0.3, 1];
 
 export function HeroSection({ onStartEstimate }: HeroSectionProps) {
   const { lang, isRtl } = useLanguage();
+  const [rightViewMode, setRightViewMode] = useState<'network' | 'deployments'>('network');
 
   const ecosystemLinks = [
     {
@@ -54,7 +57,7 @@ export function HeroSection({ onStartEstimate }: HeroSectionProps) {
       <div className="absolute inset-0 z-0">
         <img
           src={FOUNDATION_ASSETS.heroBanner}
-          alt="Harbi Al-Muntasir Foundation Technology Headquarters"
+          alt="HARBI AL-MUNTASIR FOR INFORMATION TECHNOLOGY & ARTIFICIAL INTELLIGENCE ESTABLISHMENT Technology Headquarters"
           referrerPolicy="no-referrer"
           className="h-full w-full object-cover object-center opacity-40 scale-105 filter brightness-95"
         />
@@ -154,56 +157,135 @@ export function HeroSection({ onStartEstimate }: HeroSectionProps) {
                   src={FOUNDATION_ASSETS.logoBanner}
                   alt={FOUNDATION_INFO.fullOfficialName[lang]}
                   referrerPolicy="no-referrer"
-                  className="mx-auto h-auto max-h-20 w-full object-contain"
+                  className="mx-auto h-auto max-h-16 w-full object-contain"
                 />
-                <div className="mt-2 text-center text-[11px] font-medium text-slate-500">
+                <div className="mt-1.5 text-center text-[11px] font-medium text-slate-500">
                   {lang === 'en'
-                    ? 'Registered Foundation for IT & Artificial Intelligence'
+                    ? 'Registered Establishment for IT & Artificial Intelligence'
                     : 'كيان رسمي معتمد لتقنية المعلومات والذكاء الاصطناعي'}
                 </div>
               </div>
 
-              {/* Active Deployments Directory */}
-              <div className="mt-6 flex-1">
-                <div className="border-b border-white/10 pb-3">
-                  <h2 className="text-sm font-bold tracking-wide text-white">
-                    {UI_COPY.hero.matrixTitle[lang]}
-                  </h2>
-                  <p className="mt-0.5 text-xs text-slate-400">
-                    {UI_COPY.hero.matrixSubtitle[lang]}
-                  </p>
+              {/* View Switcher: Distributed Topology vs. Active Deployments */}
+              <div className="mt-5 flex items-center justify-between border-b border-white/10 pb-3">
+                <div className="inline-flex items-center rounded-lg border border-white/10 bg-white/5 p-1 gap-1">
+                  <button
+                    type="button"
+                    onClick={() => setRightViewMode('network')}
+                    className={`inline-flex h-8 items-center gap-1.5 rounded-md px-3 text-xs font-semibold transition-all cursor-pointer ${
+                      rightViewMode === 'network'
+                        ? 'bg-sky-500 text-slate-950 shadow-sm'
+                        : 'text-slate-300 hover:text-white'
+                    }`}
+                  >
+                    <Network className="h-3.5 w-3.5" aria-hidden="true" />
+                    <span>
+                      {lang === 'en' ? 'Cloud AI Topology' : 'الشبكة السحابية والذكاء'}
+                    </span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setRightViewMode('deployments')}
+                    className={`inline-flex h-8 items-center gap-1.5 rounded-md px-3 text-xs font-semibold transition-all cursor-pointer ${
+                      rightViewMode === 'deployments'
+                        ? 'bg-sky-500 text-slate-950 shadow-sm'
+                        : 'text-slate-300 hover:text-white'
+                    }`}
+                  >
+                    <Layers className="h-3.5 w-3.5" aria-hidden="true" />
+                    <span>
+                      {lang === 'en' ? 'Live Deployments (5)' : 'المنصات المنشورة (5)'}
+                    </span>
+                  </button>
                 </div>
 
-                <ul className="divide-y divide-white/10">
-                  {ecosystemLinks.map((entry) => {
-                    const isExternal = entry.href.startsWith('http');
-                    return (
-                      <li key={entry.name}>
-                        <a
-                          href={entry.href}
-                          target={isExternal ? '_blank' : undefined}
-                          rel={isExternal ? 'noopener noreferrer' : undefined}
-                          className="group flex items-center justify-between gap-3 py-3.5 text-sm transition-all duration-150 hover:text-sky-300"
-                        >
-                          <div className="min-w-0 transition-transform duration-150 group-hover:translate-x-1 rtl:group-hover:-translate-x-1">
-                            <div className="truncate font-semibold text-white group-hover:text-sky-300">
-                              {entry.name}
-                            </div>
-                            <div className="mt-0.5 text-xs text-slate-400">
-                              {entry.category[lang]} · {entry.state[lang]}
-                            </div>
-                          </div>
-                          <ArrowUpRight
-                            className={`h-4 w-4 shrink-0 text-slate-400 transition-transform duration-150 group-hover:text-sky-400 ${
-                              isRtl ? '-scale-x-100' : ''
-                            }`}
-                            aria-hidden="true"
-                          />
-                        </a>
-                      </li>
-                    );
-                  })}
-                </ul>
+                <div className="hidden sm:flex items-center gap-1.5 font-mono-tabular text-[11px] text-sky-400">
+                  <span className="h-2 w-2 rounded-full bg-emerald-400 animate-pulse" />
+                  <span>ONLINE</span>
+                </div>
+              </div>
+
+              {/* Dynamic Panel: SVG Illustration vs Deployments List */}
+              <div className="mt-4 flex-1">
+                <AnimatePresence mode="wait">
+                  {rightViewMode === 'network' ? (
+                    <motion.div
+                      key="network"
+                      initial={{ opacity: 0, scale: 0.98 }}
+                      animate={{ opacity: 1, scale: 1 }}
+                      exit={{ opacity: 0, scale: 0.98 }}
+                      transition={{ duration: 0.25, ease: EASE_OUT_EXPO }}
+                      className="flex flex-col space-y-3"
+                    >
+                      {/* SVG Illustration Container */}
+                      <div className="rounded-xl border border-sky-500/20 bg-slate-950/70 p-2 shadow-inner">
+                        <HeroTechNetworkSvg className="w-full h-auto rounded-lg" glowId="hero-panel" />
+                      </div>
+
+                      {/* Live System Telemetry Strip */}
+                      <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-white/10 bg-white/[0.04] px-3 py-2 text-[11px]">
+                        <div className="flex items-center gap-2">
+                          <Cpu className="h-3.5 w-3.5 text-sky-400" aria-hidden="true" />
+                          <span className="text-slate-300 font-medium">
+                            {lang === 'en' ? 'Neural Core Engine' : 'محرك الذكاء العصبي'}
+                          </span>
+                        </div>
+                        <span className="font-mono-tabular text-sky-300">
+                          LATENCY: 14ms · YEMEN EDGE
+                        </span>
+                      </div>
+                    </motion.div>
+                  ) : (
+                    <motion.div
+                      key="deployments"
+                      initial={{ opacity: 0, scale: 0.98 }}
+                      animate={{ opacity: 1, scale: 1 }}
+                      exit={{ opacity: 0, scale: 0.98 }}
+                      transition={{ duration: 0.25, ease: EASE_OUT_EXPO }}
+                      className="flex-1"
+                    >
+                      <div className="pb-2">
+                        <h2 className="text-sm font-bold tracking-wide text-white">
+                          {UI_COPY.hero.matrixTitle[lang]}
+                        </h2>
+                        <p className="mt-0.5 text-xs text-slate-400">
+                          {UI_COPY.hero.matrixSubtitle[lang]}
+                        </p>
+                      </div>
+
+                      <ul className="divide-y divide-white/10">
+                        {ecosystemLinks.map((entry) => {
+                          const isExternal = entry.href.startsWith('http');
+                          return (
+                            <li key={entry.name}>
+                              <a
+                                href={entry.href}
+                                target={isExternal ? '_blank' : undefined}
+                                rel={isExternal ? 'noopener noreferrer' : undefined}
+                                className="group flex items-center justify-between gap-3 py-3 text-sm transition-all duration-150 hover:text-sky-300"
+                              >
+                                <div className="min-w-0 transition-transform duration-150 group-hover:translate-x-1 rtl:group-hover:-translate-x-1">
+                                  <div className="truncate font-semibold text-white group-hover:text-sky-300">
+                                    {entry.name}
+                                  </div>
+                                  <div className="mt-0.5 text-xs text-slate-400">
+                                    {entry.category[lang]} · {entry.state[lang]}
+                                  </div>
+                                </div>
+                                <ArrowUpRight
+                                  className={`h-4 w-4 shrink-0 text-slate-400 transition-transform duration-150 group-hover:text-sky-400 ${
+                                    isRtl ? '-scale-x-100' : ''
+                                  }`}
+                                  aria-hidden="true"
+                                />
+                              </a>
+                            </li>
+                          );
+                        })}
+                      </ul>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
               </div>
 
               {/* Direct Founder Contact Footer Row */}

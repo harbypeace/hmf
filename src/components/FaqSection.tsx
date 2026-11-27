@@ -17,7 +17,7 @@ export function FaqSection() {
   const whatsappHref = `${FOUNDATION_INFO.whatsappBase}?text=${encodeURIComponent(
     lang === 'ar'
       ? 'مرحباً مؤسسة حربي المنتصر، لدي استفسار تقني بخصوص تطوير نظام مخصص:'
-      : 'Hello Harbi Al-Muntasir Foundation, I have an inquiry regarding custom platform architecture:'
+      : 'Hello Harbi Al-Muntasir Establishment, I have an inquiry regarding custom platform architecture:'
   )}`;
 
   return (

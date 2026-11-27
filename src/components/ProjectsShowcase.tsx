@@ -50,7 +50,7 @@ export function ProjectsShowcase({
           {/* Interactive Filter Tabs with Shared Motion Indicator */}
           <div
             role="tablist"
-            aria-label="Filter Foundation Projects"
+            aria-label="Filter Establishment Projects"
             className="inline-flex flex-wrap items-center gap-1 rounded-lg bg-slate-100 p-1 self-start lg:self-auto"
           >
             {UI_COPY.projects.filters.map((tab) => {

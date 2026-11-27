@@ -2,6 +2,7 @@ import { ArrowRight, BrainCircuit, Code2, Globe, ShoppingBag, Workflow } from 'l
 import { motion } from 'motion/react';
 import { useLanguage } from '../context/LanguageContext';
 import { CAPABILITIES, UI_COPY } from '../data/foundationData';
+import { EcommerceEngineSvg } from './illustrations/EcommerceEngineSvg';
 
 interface CapabilitiesSectionProps {
   onSelectCapability: (presetId: string) => void;
@@ -111,6 +112,12 @@ export function CapabilitiesSection({ onSelectCapability }: CapabilitiesSectionP
                   >
                     {item.description[lang]}
                   </p>
+
+                  {idx === 0 && (
+                    <div className="mt-5 rounded-xl border border-sky-500/20 bg-slate-950/60 p-2.5 shadow-inner">
+                      <EcommerceEngineSvg className="w-full h-auto rounded-lg" glowId="ecom-featured" />
+                    </div>
+                  )}
 
                   <ul
                     className={`mt-5 space-y-2 border-t pt-4 text-xs ${

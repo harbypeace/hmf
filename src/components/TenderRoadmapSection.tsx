@@ -7,6 +7,7 @@ import {
   Layers,
   Monitor,
   Send,
+  ShieldCheck,
   Sparkles,
 } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
@@ -17,13 +18,16 @@ import {
   TENDER_SIMULATION_BIDS,
   UI_COPY,
 } from '../data/foundationData';
+import { TenderPipelineSvg } from './illustrations/TenderPipelineSvg';
 
 const EASE_OUT_EXPO: [number, number, number, number] = [0.16, 1, 0.3, 1];
 
 export function TenderRoadmapSection() {
   const { lang, isRtl } = useLanguage();
   const [activePhaseId, setActivePhaseId] = useState<string>(TENDER_ROADMAP[1].id);
-  const [activeViewMode, setActiveViewMode] = useState<'roadmap' | 'simulator' | 'interface'>('roadmap');
+  const [activeViewMode, setActiveViewMode] = useState<
+    'roadmap' | 'architecture' | 'simulator' | 'interface'
+  >('roadmap');
   const [contactInput, setContactInput] = useState('');
   const [submitState, setSubmitState] = useState<'idle' | 'error' | 'success'>('idle');
 
@@ -90,6 +94,18 @@ export function TenderRoadmapSection() {
             >
               <Layers className="h-3.5 w-3.5" aria-hidden="true" />
               <span>{UI_COPY.tender.tabs?.roadmap[lang] ?? (lang === 'en' ? 'Roadmap Phases' : 'مراحل الإطلاق')}</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => setActiveViewMode('architecture')}
+              className={`inline-flex h-9 items-center gap-1.5 rounded-md px-3.5 text-xs font-semibold transition-all cursor-pointer ${
+                activeViewMode === 'architecture'
+                  ? 'bg-sky-500 text-slate-950 shadow-sm'
+                  : 'text-slate-300 hover:text-white'
+              }`}
+            >
+              <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>{lang === 'en' ? 'Cryptographic Pipeline' : 'المعمارية والتشفير'}</span>
             </button>
             <button
               type="button"

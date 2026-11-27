@@ -1,0 +1,22 @@
+{
+  "name": "HARBI AL-MUNTASIR FOR INFORMATION TECHNOLOGY & ARTIFICIAL INTELLIGENCE ESTABLISHMENT | مؤسسة حربي المنتصر",
+  "short_name": "HMF | مؤسسة حربي المنتصر",
+  "description": "Licensed IT & AI establishment delivering production platforms, custom software, e-commerce storefronts, AI workflow automation, and digital tender systems in Yemen.",
+  "start_url": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "theme_color": "#0B1933",
+  "background_color": "#0B1933",
+  "icons": [
+    {
+      "src": "/assets/aistudio/hm_emblem.png",
+      "sizes": "192x192 512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "/assets/aistudio/HM_187742a3.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

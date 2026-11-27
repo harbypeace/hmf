@@ -1,0 +1,12 @@
+; ==============================================================
+; DNS Zone Records for hmf-yem.com (pointing to Vercel hmf-one.vercel.app)
+; Compatible with Cloudflare DNS Import and standard DNS providers
+; ==============================================================
+$ORIGIN hmf-yem.com.
+$TTL 3600
+
+; 1. Root / Apex Domain (hmf-yem.com)
+@       IN      A       76.76.21.21
+
+; 2. WWW Subdomain (www.hmf-yem.com)
+www     IN      CNAME   cname.vercel-dns.com.

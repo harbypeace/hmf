@@ -160,7 +160,7 @@ export function EstimatorInquirySection({
     const header =
       lang === 'ar'
         ? 'مرحباً مؤسسة حربي المنتصر، أرغب في مناقشة طلب مشروع جديد:'
-        : 'Hello Harbi Al-Muntasir Foundation, I would like to discuss a project inquiry:';
+        : 'Hello Harbi Al-Muntasir Establishment, I would like to discuss a project inquiry:';
 
     return `${FOUNDATION_INFO.whatsappBase}?text=${encodeURIComponent(
       `${header}\n\n${clientLine}${notesLine}`

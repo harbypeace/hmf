@@ -9,7 +9,7 @@ export function FloatingWhatsApp() {
   const message =
     lang === 'ar'
       ? 'مرحباً أستاذ حربي المنتصر، أود الاستفسار عن إمكانية بدء مشروع برمجي جديد مع المؤسسة.'
-      : 'Hello Harbi Al-Muntasir, I would like to inquire about initiating a new platform engineering project with the foundation.';
+      : 'Hello Harbi Al-Muntasir, I would like to inquire about initiating a new platform engineering project with the establishment.';
 
   const href = `${FOUNDATION_INFO.whatsappBase}?text=${encodeURIComponent(message)}`;
 

@@ -18,11 +18,11 @@ export const FOUNDATION_ASSETS = {
 
 export const FOUNDATION_INFO = {
   name: {
-    en: 'Harbi Al-Muntasir Foundation',
+    en: 'Harbi Al-Muntasir Establishment',
     ar: 'مؤسسة حربي المنتصر',
   },
   fullOfficialName: {
-    en: 'Harbi Al-Muntasir Foundation for Information Technology & Artificial Intelligence',
+    en: 'HARBI AL-MUNTASIR FOR INFORMATION TECHNOLOGY & ARTIFICIAL INTELLIGENCE ESTABLISHMENT',
     ar: 'مؤسسة حربي المنتصر لتقنية المعلومات والذكاء الاصطناعي',
   },
   founder: {
@@ -60,7 +60,7 @@ export const UI_COPY = {
       ar: 'برمجيات إنتاجية، متاجر إلكترونية متكاملة، وأنظمة ذكاء اصطناعي تطبيقية.',
     },
     subheadline: {
-      en: 'Harbi Al-Muntasir Foundation engineers custom web platforms, educational systems, automated workflows, and online commerce stores—backed by live deployments and a national tender platform currently in development.',
+      en: 'Harbi Al-Muntasir Establishment engineers custom web platforms, educational systems, automated workflows, and online commerce stores—backed by live deployments and a national tender platform currently in development.',
       ar: 'تعمل مؤسسة حربي المنتصر على هندسة المنصات الرقمية، وأنظمة التعليم الإلكتروني، وأتمتة العمليات التجارية، وإطلاق المتاجر الإلكترونية، مدعومةً بمشاريع قائمة ومنصة مناقصات وطنية قيد التطوير.',
     },
     primaryCta: {
@@ -86,7 +86,7 @@ export const UI_COPY = {
       },
     ],
     matrixTitle: {
-      en: 'Active Foundation Ecosystem',
+      en: 'Active Establishment Ecosystem',
       ar: 'منظومة المشاريع والعمليات النشطة',
     },
     matrixSubtitle: {
@@ -298,7 +298,7 @@ export const UI_COPY = {
     liveHeading: { en: 'Live Deployments', ar: 'المشاريع القائمة' },
     contactHeading: { en: 'Direct Channels', ar: 'قنوات التواصل' },
     rights: {
-      en: 'Harbi Al-Muntasir Foundation for Information Technology & Artificial Intelligence.',
+      en: 'HARBI AL-MUNTASIR FOR INFORMATION TECHNOLOGY & ARTIFICIAL INTELLIGENCE ESTABLISHMENT.',
       ar: 'مؤسسة حربي المنتصر لتقنية المعلومات والذكاء الاصطناعي.',
     },
   },
@@ -927,7 +927,7 @@ export const FAQ_ITEMS: FaqItem[] = [
     id: 'faq-1',
     category: { en: 'Services & Scope', ar: 'الخدمات والنطاق' },
     question: {
-      en: 'What types of digital platforms does Harbi Al-Muntasir Foundation develop?',
+      en: 'What types of digital platforms does Harbi Al-Muntasir Establishment develop?',
       ar: 'ما هي نوعية المنصات الرقمية التي تطورها مؤسسة حربي المنتصر؟',
     },
     answer: {
